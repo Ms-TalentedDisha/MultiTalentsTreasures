@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Multitalent Treasures</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Multitalent Treasures</h1>
+    <div id="items"></div>
+    <script>
+      fetch('items.json')
+        .then(r => r.json())
+        .then(data => {
+          const container = document.getElementById('items');
+          container.innerHTML = data.items.map(item =>
+            `<div class="item">
+               <h2>${item.name}</h2>
+               <p class="price">$${item.price}</p>
+               <p class="desc">${item.description || ''}</p>
+             </div>`
+          ).join('');
+        })
+        .catch(e => {
+          document.getElementById('items').textContent = 'Could not load items.';
+        });
+    </script>
+  </body>
+</html>
